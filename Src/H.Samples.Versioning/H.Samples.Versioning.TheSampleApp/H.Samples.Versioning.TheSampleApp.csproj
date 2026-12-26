@@ -1,0 +1,35 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>Exe</OutputType>
+		<TargetFramework>net11.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="H.Necessaire.CLI" Version="4.1.5" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<EmbeddedResource Include="Version/Embed/**/*.*" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Folder Include="Version/Embed/" />
+	</ItemGroup>
+
+	<Target Name="CreateOrUpdateVersionFile" BeforeTargets="PreBuildEvent" Condition="'$(SkipCreateOrUpdateVersionFile)' != 'true'">
+
+		<Message Importance="high" Text="--- 🚦⚙️ STARTING PRE-BUILD: Building CLI Tool (*required for version cmd; include condition to avoid recursion ⛔♾️) ---" />
+		<Exec Command="dotnet build &quot;$(SolutionDir)H.Samples.Versioning.TheSampleApp/H.Samples.Versioning.TheSampleApp.csproj&quot; --configuration $(Configuration) -p:SkipCreateOrUpdateVersionFile=true" />
+		<Message Importance="high" Text="--- ✅🏁⚙️ FINISHED PRE-BUILD: Building CLI Tool ---" />
+
+		<Message Importance="high" Text="--- 🚦⚙️ STARTING PRE-BUILD: Upsert version.txt ---" />
+		<Exec Command="if not exist &quot;$(SolutionDir)H.Samples.Versioning.TheSampleApp/Version&quot; mkdir &quot;$(SolutionDir)H.Samples.Versioning.TheSampleApp/Version&quot;" />
+		<Exec Command="if not exist &quot;$(SolutionDir)H.Samples.Versioning.TheSampleApp/Version/Embed&quot; mkdir &quot;$(SolutionDir)H.Samples.Versioning.TheSampleApp/Version/Embed&quot;" />
+		<Exec Command="&quot;$(SolutionDir)H.Samples.Versioning.TheSampleApp/bin/$(Configuration)/$(TargetFramework)/H.Samples.Versioning.TheSampleApp.exe&quot; version &quot;out=$(SolutionDir)H.Samples.Versioning.TheSampleApp/Version/Embed/version.txt&quot;" />
+		<Message Importance="high" Text="--- ✅🏁⚙️ FINISHED PRE-BUILD: Upsert version.txt ---" />
+
+	</Target>
+
+</Project>
