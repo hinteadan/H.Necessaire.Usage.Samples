@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/Core/">
+    <Project Path="H.Necessaire.Samples.Caching/H.Necessaire.Samples.Caching.csproj" />
+    <Project Path="H.Necessaire.Samples.DataBin/H.Necessaire.Samples.DataBin.csproj" />
+    <Project Path="H.Necessaire.Samples.DateTimeDerivatives/H.Necessaire.Samples.DateTimeDerivatives.csproj" />
+    <Project Path="H.Necessaire.Samples.IoC/H.Necessaire.Samples.IoC.csproj" />
+    <Project Path="H.Necessaire.Samples.Logging/H.Necessaire.Samples.Logging.csproj" />
+    <Project Path="H.Necessaire.Samples.Resilience/H.Necessaire.Samples.Resilience.csproj" />
+    <Project Path="H.Necessaire.Samples.Serialzation/H.Necessaire.Samples.Serialzation.csproj" />
+    <Project Path="H.Necessaire.Samples.SortingAndPagination/H.Necessaire.Samples.SortingAndPagination.csproj" />
+    <Project Path="H.Necessaire.Samples.ThrottleAndDebounce/H.Necessaire.Samples.ThrottleAndDebounce.csproj" />
+  </Folder>
+  <Folder Name="/Runtime/" />
+  <Folder Name="/Runtime/CLI/">
+    <Project Path="H.Necessaire.Samples.Runtime.CLI.Basic/H.Necessaire.Samples.Runtime.CLI.Basic.csproj" />
+  </Folder>
+</Solution>

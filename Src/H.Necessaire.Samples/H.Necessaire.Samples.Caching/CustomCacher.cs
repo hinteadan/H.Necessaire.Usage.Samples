@@ -11,7 +11,7 @@ namespace H.Necessaire.Samples.Caching
         public void ReferDependencies(ImADependencyProvider dependencyProvider)
         {
             this.logger = dependencyProvider.GetLogger<CustomCacher<T>>();
-            this.baseCacher = dependencyProvider.GetCacher<T>(cacherID: "InMemory");
+            this.baseCacher = dependencyProvider.GetCacher<T>(cacherBuildID: "InMemory");
         }
         #endregion
 
